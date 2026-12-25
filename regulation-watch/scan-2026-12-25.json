@@ -1,0 +1,88 @@
+{
+ "scanDate": "2026-12-25",
+ "tier": "tier2-weekly",
+ "windowStart": "2026-12-18",
+ "alerts": [
+  {
+   "alertId": "RW-2026-12-25-01",
+   "severity": "HIGH",
+   "jurisdiction": "US-CA",
+   "instrument": "AB 1043 Digital Age Assurance Act / AB 1856",
+   "publishedDate": "AB 1856 signed 2026-09-10",
+   "effectiveDate": "2027-01-01",
+   "primaryVerified": false,
+   "file": "regulation-watch/alerts/2026-12-25/RW-2026-12-25-01.md"
+  },
+  {
+   "alertId": "RW-2026-12-25-02",
+   "severity": "MEDIUM",
+   "jurisdiction": "US-CA",
+   "instrument": "CalPrivacy proposed opt-out preference signal regulations",
+   "publishedDate": "2026-12-04",
+   "effectiveDate": null,
+   "primaryVerified": false,
+   "file": "regulation-watch/alerts/2026-12-25/RW-2026-12-25-02.md"
+  },
+  {
+   "alertId": "RW-2026-12-25-03",
+   "severity": "MEDIUM",
+   "jurisdiction": "US-NH",
+   "instrument": "HB 1460 ban on sale of child data",
+   "publishedDate": "2026-06-19",
+   "effectiveDate": "2027-01-01",
+   "primaryVerified": false,
+   "file": "regulation-watch/alerts/2026-12-25/RW-2026-12-25-03.md"
+  },
+  {
+   "alertId": "RW-2026-12-25-04",
+   "severity": "MEDIUM",
+   "jurisdiction": "CL",
+   "instrument": "UPDATE: Law 21.855 defers Law 21.719",
+   "publishedDate": "2026-11-23",
+   "effectiveDate": "2027-10-15",
+   "primaryVerified": false,
+   "file": "regulation-watch/alerts/2026-12-25/RW-2026-12-25-04.md"
+  },
+  {
+   "alertId": "RW-2026-12-25-05",
+   "severity": "MEDIUM",
+   "jurisdiction": "EU",
+   "instrument": "EDPB Guidelines 1/2024 v2.0 legitimate interest",
+   "publishedDate": "2026-11-10",
+   "effectiveDate": "2026-11-10",
+   "primaryVerified": false,
+   "file": "regulation-watch/alerts/2026-12-25/RW-2026-12-25-05.md"
+  }
+ ],
+ "lowDigest": [
+  "RW-2026-12-25-D1",
+  "RW-2026-12-25-D2",
+  "RW-2026-12-25-D3",
+  "RW-2026-12-25-D4",
+  "RW-2026-12-25-D5",
+  "RW-2026-12-25-D6",
+  "RW-2026-12-25-D7",
+  "RW-2026-12-25-D8",
+  "RW-2026-12-25-D9"
+ ],
+ "followUps": {
+  "CL_21719": "Deferral passed: Law 21.855 published 2026-11-23, new date 2027-10-15 (see alert 04; correct existing Jira story)",
+  "US_2027_01_01": "DE HB 380, OK SB 546, LA SB 386, CA AB 566, CCPA ADMT dates unchanged. CT data broker registry: no change seen",
+  "EU_Digital_Omnibus": "No Parliament position or December committee vote found",
+  "EU_US_DPF": "No December Commission action, suspension or Latombe development found; DPF remains in force",
+  "EU_SCC_adequacy": "No December 2026 SCC or adequacy decision found",
+  "EDPB_Dec_plenary": "15-16 Dec outcomes not found; consent-or-pay guidelines were listed for discussion only (pre-meeting preview)",
+  "AU": "Tranche 2 bill reportedly not yet introduced; no COPC change found",
+  "Other_ticketed": "No material change found for KR, CN certification, PE DPO, NZ biometric code, IN consent manager, IAB TCF, CT SB 4, Hertz (several not searched individually)",
+  "MENA_Africa_LatAm": "No new December consent/cookie instrument found (apart from the Chile publication in November)"
+ },
+ "failedSources": [
+  "intruforce.com",
+  "www.bcn.cl",
+  "privacy.ca.gov",
+  "legiscan.com",
+  "cppa.ca.gov",
+  "www.edpb.europa.eu"
+ ],
+ "notes": "All 6 WebFetch attempts failed with ENOTFOUND (host outside allowed network domains or nonexistent). No primary page was read; all claims rest on search-result summaries. Those six hosts need to be allowed in the session network settings."
+}
