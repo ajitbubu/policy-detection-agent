@@ -1,0 +1,69 @@
+{
+ "scanDate": "2027-01-01",
+ "tier": "tier2-weekly",
+ "windowStart": "2026-12-25",
+ "alerts": [
+  {
+   "alertId": "RW-2027-01-01-01",
+   "severity": "HIGH",
+   "jurisdiction": "US-CA",
+   "instrument": "CalPrivacy order v. FedEx ($2.975M): cookie tool and GPC opt-out failures",
+   "publishedDate": "2026-11-10",
+   "effectiveDate": "2026-11-06",
+   "primaryVerified": false,
+   "file": "regulation-watch/alerts/2027-01-01/RW-2027-01-01-01.md"
+  },
+  {
+   "alertId": "RW-2027-01-01-02",
+   "severity": "HIGH",
+   "jurisdiction": "US",
+   "instrument": "IAB MSPA: GPP US National required for signatories",
+   "publishedDate": "2026-03-04",
+   "effectiveDate": "2027-01-01",
+   "primaryVerified": false,
+   "file": "regulation-watch/alerts/2027-01-01/RW-2027-01-01-02.md"
+  },
+  {
+   "alertId": "RW-2027-01-01-03",
+   "severity": "MEDIUM",
+   "jurisdiction": "DE",
+   "instrument": "BGH I ZR 5/26: third-party cookie provider liability",
+   "publishedDate": "2026-12-17",
+   "effectiveDate": null,
+   "primaryVerified": false,
+   "file": "regulation-watch/alerts/2027-01-01/RW-2027-01-01-03.md"
+  }
+ ],
+ "lowDigest": [
+  "RW-2027-01-01-D1",
+  "RW-2027-01-01-D2",
+  "RW-2027-01-01-D3",
+  "RW-2027-01-01-D4",
+  "RW-2027-01-01-D5",
+  "RW-2027-01-01-D6",
+  "RW-2027-01-01-D7",
+  "RW-2027-01-01-D8",
+  "RW-2027-01-01-D9"
+ ],
+ "followUps": {
+  "US_2027_01_01": "DE HB 380, OK SB 546, LA SB 386, NH HB 1460, CA AB 566, CCPA ADMT, CA AB 1043, VT AADC now at T-0; no delay found (not all searched individually)",
+  "CA_signal_rules": "Comment deadline 2027-01-20 (T-19); no change found",
+  "ID_GR33": "Effective 2027-01-16; T-7 falls 2027-01-09",
+  "CL_21719": "Not re-searched this run; 2027-10-15 per RW-2026-12-25-04",
+  "Upcoming_windows": "US-AL 2027-05-01 crosses T-90 on 2027-01-31; IN DPDP Phase III 2027-05-13 crosses T-90 on 2027-02-12; BR ECA age-assurance adaptation ends 2027-03-17",
+  "EU_Digital_Omnibus": "No Parliament position found",
+  "EU_US_DPF": "In force; no Latombe development found",
+  "EU_SCC_adequacy": "No December 2026 SCC or adequacy decision found",
+  "EDPB_Dec_plenary": "Outcome still not found",
+  "APAC_MEA_LatAm": "No new December consent/cookie instrument found in broad searches",
+  "Recheck_72h": "All three alerts need primary confirmation by 2027-01-04"
+ },
+ "failedSources": [
+  "cppa.ca.gov",
+  "eur-lex.europa.eu",
+  "www.oaic.gov.au",
+  "www.ethyca.com",
+  "www.iabprivacy.com"
+ ],
+ "notes": "5 WebFetch attempts (3 by subagent, 2 by orchestrator), all ENOTFOUND; 0 succeeded. All claims rest on search-result summaries and excerpts. Orchestrator re-searched all three alerts; core facts matched."
+}

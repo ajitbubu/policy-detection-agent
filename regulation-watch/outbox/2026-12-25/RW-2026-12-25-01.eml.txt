@@ -1,0 +1,81 @@
+To: asahu@datasafeguard.ai
+Subject: [ID-PRIVACY Reg Watch][HIGH] US-CA — AB 1043 app age signals, effective 2027-01-01 (Jira IDP-15433)
+
+═══════════════════════════════════════════════════════════════
+🛡  ID-PRIVACY REGULATORY ALERT — HIGH
+═══════════════════════════════════════════════════════════════
+SECONDARY — pending primary confirmation. No primary text was fetched; facts come from search-result summaries.
+Severity note: effective in 7 days, which by the literal date rubric (<=30 days) is CRITICAL. Rated HIGH because signals for pre-2027 devices/apps reportedly phase in by 2027-07-01 and only tenants with mobile or downloadable apps are affected. Director may upgrade. Not previously tracked (missed by earlier runs).
+
+📍 Jurisdiction:     United States — California
+📜 Instrument:       Law (AB 1043 Digital Age Assurance Act, amended by AB 1856)
+🏛  Issuing body:     California Legislature; enforced by the Attorney General
+📅 Published:        AB 1043 signed October 2025; AB 1856 signed 2026-09-10
+⏰ Effective:         2027-01-01  (T-minus 7 days); pre-2027 devices/apps by 2027-07-01 (several law-firm/secondary summaries)
+⚖️  Enforcement:      2027-01-01 per operative date; AG only; up to $2,500 (negligent) / $7,500 (intentional) per affected child
+🔗 Primary source:   https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260AB1043  (search result; not fetched)
+🔗 Secondary refs:   https://www.privacyworld.blog/2026/11/app-store-age-verification-laws-your-questions-answered-updated/, https://calmatters.digitaldemocracy.org/bills/ca_202520260ab1043
+
+───────────────────────────────────────────────────────────────
+WHAT CHANGED (≤4 sentences, plain English)
+───────────────────────────────────────────────────────────────
+Operating system providers must collect age at account setup and send an age-bracket signal to app developers. Developers must request the signal when a covered app is downloaded and launched, and are then treated as knowing the user's age range. That knowledge can trigger CCPA and COPPA duties, including consent gating before tracking that counts as sale or sharing for minors.
+
+───────────────────────────────────────────────────────────────
+WHO IS AFFECTED
+───────────────────────────────────────────────────────────────
+- Applicability test:  Developers of apps downloaded by California users; AB 1856's concurrence analysis (as amended 2026-08-21) says the bill deletes browser providers and website operators from scope, so web-only tenants are probably NOT covered; chaptered text not read.
+- DataSafeguard customers likely affected: tenants with mobile/desktop apps and California users (count unknown).
+- Customer notice required:  YES — advisory by 2026-12-30.
+
+───────────────────────────────────────────────────────────────
+ID-PRIVACY® IMPACT
+───────────────────────────────────────────────────────────────
+Affected subsystems (current platform behaviour is ASSUMED; verify with engineering):
+  ☑ Consent Banner                 [Age-aware variant: no sale/share opt-in by default for signalled minors]
+  ☐ Cookie Classification ML       [no change identified]
+  ☑ Consent Storage & Proof        [Record age bracket used for the decision, source and time; minimise retention]
+  ☑ Consent Signals (GPC/TCF/GPP)  [New platform age signal as a consent-engine input alongside GPC]
+  ☑ Geo / Jurisdiction Routing     [California-specific rule]
+  ☑ Vendor / SDK Governance        [Gate advertising SDKs on age bracket before initialisation]
+  ☐ DSR Engine                     [no change identified]
+  ☑ Audit / Logging                [Log signal receipt and resulting gating]
+  ☐ Cross-border transfer          [no change identified]
+  ☑ Tenant Config / Admin UI       [Per-app toggle for age-signal handling]
+  ☑ Documentation / DPIA / RoPA    [DPIA entry for age-signal data]
+
+───────────────────────────────────────────────────────────────
+RECOMMENDED ACTIONS
+───────────────────────────────────────────────────────────────
+ENGINEERING (Abhishek's track):
+  1. Mobile SDK: accept an age-bracket input from the host app (platform API) and block sale/share vendors for under-16 brackets unless a valid opt-in exists — est. 8 pts — by 2027-01-29
+  2. Server rule: under `jurisdiction == US-CA`, treat a signalled age as actual knowledge in the consent decision and log it — est. 3 pts — by 2027-01-29
+ML (Sumeet's track):
+  1. None.
+PRODUCT / LEGAL:
+  1. Counsel to confirm developer duties, AB 1856 final scope and how CCPA/COPPA apply to each bracket — by 2027-01-08
+  2. Customer advisory on age-signal handling — by 2026-12-30
+
+DEPENDENCIES / BLOCKERS:
+  • Apple/Google/Microsoft age-signal APIs (availability not checked in this run).
+  • Enrolled text of AB 1043 and AB 1856 not read.
+
+───────────────────────────────────────────────────────────────
+TIMELINE
+───────────────────────────────────────────────────────────────
+T-7:  2026-12-25 — alert; scope tenants with apps
+T-0:  2027-01-01 — operative; advise tenants; interim manual vendor suppression for known minors
+T+28: 2027-01-29 — SDK support released
+T+181: 2027-07-01 — reported phase-in date for earlier devices/apps
+
+───────────────────────────────────────────────────────────────
+RISK IF NOT ACTIONED
+───────────────────────────────────────────────────────────────
+Per-child civil penalties enforced by the AG; no confirmed enforcement or injunction found. A tracker reportedly found no court challenge (not independently checked).
+
+───────────────────────────────────────────────────────────────
+CONFIDENCE
+───────────────────────────────────────────────────────────────
+MEDIUM on the operative date and developer signal duty (several secondary sources); MEDIUM on the 2027-07-01 phase-in and on browsers/websites being out of scope (legislative analysis of a late version, seen in search only). Legal review required.
+
+═══════════════════════════════════════════════════════════════

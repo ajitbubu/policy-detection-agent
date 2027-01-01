@@ -1,0 +1,8 @@
+{"scanDate":"2026-12-11","tier":"tier2-weekly","windowStart":"2026-12-04","alerts":[],
+"lowDigest":["RW-2026-12-11-D1","RW-2026-12-11-D2","RW-2026-12-11-D3","RW-2026-12-11-D4","RW-2026-12-11-D5"],
+"followUps":{
+"AU_COPC":"Registered 2026-12-10 per OAIC page (search snippet); commencement at least 12 months after registration; exact date unconfirmed; LOW (>180 days)",
+"EU_Digital_Omnibus":"No Parliament committee vote found; joint LIBE-ITRE draft report 2026-07-13 with ~1,750-1,840 amendments; Arts 88a-88c status still conflicting",
+"US_CA_AB566":"No CPPA/CalPrivacy implementation guidance found; operative 2027-01-01; no new business duty"},
+"failedSources":["www.oaic.gov.au (DNS/not allow-listed)","www.cyberdaily.au (DNS/not allow-listed)"],
+"notes":"No MEDIUM+ alerts qualified. All claims SECONDARY (search-result snippets); primary pages not fetched. Coverage search-only and thin for MENA/LatAm; no December-dated developments found."}

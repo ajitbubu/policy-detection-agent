@@ -1,0 +1,11 @@
+{"scanDate":"2026-12-18","tier":"tier2-weekly","windowStart":"2026-12-11","alerts":[],
+"lowDigest":["RW-2026-12-18-D1","RW-2026-12-18-D2","RW-2026-12-18-D3","RW-2026-12-18-D4","RW-2026-12-18-D5","RW-2026-12-18-D6","RW-2026-12-18-D7"],
+"followUps":{
+"AU_COPC":"Registered 2026-12-10; commencement reported 2027-12-10 (secondary, Mallesons/ppc.land); LOW",
+"EU_Digital_Omnibus":"No Parliament committee vote found; Art 88a-88c status still conflicting between sources",
+"US_CA_AB566":"No CalPrivacy guidance found; operative 2027-01-01; no new business duty",
+"US_2027_01_01_state_laws":"Indiana, Kentucky, Rhode Island took effect 2026-01-01, not 2027 (no 2027 changes found). 2027-01-01 items already alerted: OK SB 546, LA SB 386, DE HB 380, CT SB 4 data-broker registry. Newly digested (LOW): CCPA ADMT compliance, Vermont AADC. No Colorado 2027 amendment found.",
+"EU_US_DPF_Latombe_C-703/25_P":"No AG, hearing date or judgment found; DPF remains valid",
+"CNIL_ICO_EDPB":"No new December 2026 cookie/consent enforcement or guidance found; EDPB 124th plenary was 2026-12-15/16 but outcomes not found. Untracked older items digested (EDPB Binding Decision 1/2026, ICO final guidance)."},
+"failedSources":["www.afslaw.com (DNS/not allow-listed)","compliancehub.wiki (DNS/not allow-listed)","www.ashurstperkinscoie.com (DNS/not allow-listed)","www.edpb.europa.eu (DNS/not allow-listed)","www.oaic.gov.au (not fetchable, carried from 12-11)"],
+"notes":"No MEDIUM+ alerts qualified. All claims SECONDARY (search-result snippets); every WebFetch failed with DNS errors, so no primary page was read. Coverage search-only; no December-dated primary developments found for Tier 2 APAC/MENA/LatAm. User premise that Indiana/Kentucky/Rhode Island take effect 2027-01-01 is incorrect (2026-01-01)."}
