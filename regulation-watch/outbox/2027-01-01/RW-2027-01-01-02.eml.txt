@@ -1,0 +1,83 @@
+To: asahu@datasafeguard.ai
+Subject: [ID-PRIVACY Reg Watch][HIGH] US — IAB MSPA, GPP US National required for signatories
+
+Jira: https://datasafeguard-global.atlassian.net/browse/IDP-15569
+
+═══════════════════════════════════════════════════════════════
+🛡  ID-PRIVACY REGULATORY ALERT — HIGH
+═══════════════════════════════════════════════════════════════
+SECONDARY — pending primary confirmation. No primary text was read; facts come from search-result summaries. Recheck by 2027-01-04.
+Severity note: industry-framework change needing CMP output changes, with the reported switch date already passed (2026-12-31). Not CRITICAL: this is a contractual duty for MSPA signatories, not regulator fine exposure. May drop to MEDIUM if US National is already selectable by tenant configuration, or to LOW if no tenant is a signatory. UPDATE to RW-2026-07-01-02 (Fifth MSPA, downgraded to MEDIUM on 2026-07-01 because its technical effect was unconfirmed; recorded on branch claude/gallant-hamilton-ejz6sf only, no Jira story). New here: the end of the state-by-state option.
+
+📍 Jurisdiction:     United States (multi-state) — IAB MSPA / GPP
+📜 Instrument:       Framework: IAB Multi-State Privacy Agreement, single US National approach for signatories
+🏛  Issuing body:     IAB / IAB Privacy (industry contract, not a regulator)
+📅 Published:        2026-03-04 (IAB announcement of the amendment); Sixth Amended and Restated MSPA listed as effective 2027-01-01
+⏰ Effective:         2027-01-01 (state-by-state option for pre-2026 signatories reportedly ended 2026-12-31, MSPA Section 3.2)  (T+0)
+⚖️  Enforcement:      immediate (contractual)
+🔗 Primary source:   https://www.iabprivacy.com/IAB%20Fifth%20Amended%20and%20Restated%20Multi-State%20Privacy%20Agreement%20(MSPA)%20(03.05.2026).pdf (Section 3.2; seen as a search excerpt, document not opened); version list: https://www.iabprivacy.com/
+🔗 Secondary refs:   https://www.ethyca.com/insights/mspa-gpp-us-national-deadline (2026-12-31 cut-off), https://www.iab.com/news/iab-announces-updates-to-multi-state-privacy-agreement/, https://github.com/InteractiveAdvertisingBureau/Global-Privacy-Platform/pull/160
+
+───────────────────────────────────────────────────────────────
+WHAT CHANGED (≤4 sentences, plain English)
+───────────────────────────────────────────────────────────────
+Signatories that signed before 2026 could reportedly keep a state-by-state GPP setup only until 2026-12-31. They are now expected to use the US National section (section ID 7) for all US residents. A setup that switches sections by state, or sends no string in some states, reportedly no longer conforms. IAB Tech Lab also consulted in August 2026 on simplifying that section; the final form and date were not confirmed.
+
+───────────────────────────────────────────────────────────────
+WHO IS AFFECTED
+───────────────────────────────────────────────────────────────
+- Applicability test:  Companies that have signed the MSPA and emit GPP strings to US visitors.
+- DataSafeguard customers likely affected: publisher and advertiser tenants that are MSPA signatories (count unknown; confirm).
+- Customer notice required:  YES — ask tenants whether they are signatories, by 2027-01-08.
+
+───────────────────────────────────────────────────────────────
+ID-PRIVACY® IMPACT
+───────────────────────────────────────────────────────────────
+Affected subsystems (current platform behaviour is ASSUMED; verify with engineering):
+  ☑ Consent Banner                 [US National notice and choice wording for signatory tenants, including states without a privacy law]
+  ☐ Cookie Classification ML       [no change identified]
+  ☑ Consent Storage & Proof        [Store the GPP section and MSPA version emitted]
+  ☑ Consent Signals (GPC/TCF/GPP)  [Emit US National (section 7) for all US visitors for signatory tenants; reflect GPC in it]
+  ☑ Geo / Jurisdiction Routing     [Do not switch GPP section by state for signatories; state-law behaviour still applies]
+  ☑ Vendor / SDK Governance        [Check downstream vendors read section 7]
+  ☐ DSR Engine                     [no change identified]
+  ☑ Audit / Logging                [Log section ID and version per string]
+  ☐ Cross-border transfer          [no change identified]
+  ☑ Tenant Config / Admin UI       [MSPA-signatory flag that drives US National output]
+  ☐ Documentation / DPIA / RoPA    [no change identified]
+
+───────────────────────────────────────────────────────────────
+RECOMMENDED ACTIONS
+───────────────────────────────────────────────────────────────
+ENGINEERING (Abhishek's track):
+  1. Check what GPP sections are emitted per US state today — est. 1 pt — by 2027-01-06
+  2. Add signatory flag that emits US National for every US visitor, including states without a section — est. 5 pts — by 2027-01-15
+  3. Track the simplified US National specification and plan the field changes — est. 3 pts — after final spec
+ML (Sumeet's track):
+  1. None.
+PRODUCT / LEGAL:
+  1. Verify Section 3.2 and the Sixth MSPA text on the IAB Privacy site — by 2027-01-06
+  2. Identify signatory tenants and advise them — by 2027-01-08
+
+DEPENDENCIES / BLOCKERS:
+  • Final IAB Tech Lab US National specification not confirmed.
+
+───────────────────────────────────────────────────────────────
+TIMELINE
+───────────────────────────────────────────────────────────────
+T+0 (2027-01-01):  Sixth MSPA effective date; alert
+T+5 (2027-01-06):  agreement text verified; current output checked
+T+7 (2027-01-08):  signatory tenants identified
+T+14 (2027-01-15): US National output live
+
+───────────────────────────────────────────────────────────────
+RISK IF NOT ACTIONED
+───────────────────────────────────────────────────────────────
+Signatories may be out of conformance with the agreement, and downstream partners may treat strings as non-conforming. No regulator fine attaches to the agreement itself.
+
+───────────────────────────────────────────────────────────────
+CONFIDENCE
+───────────────────────────────────────────────────────────────
+MEDIUM — an orchestrator re-search returned Section 3.2 of the IAB agreement PDF as "deemed removed from this Agreement on December 31, 2026", matching the vendor source. The PDF itself could not be opened, and the Sixth MSPA text was not seen, so confirm it does not change the rule before building.
+
+═══════════════════════════════════════════════════════════════

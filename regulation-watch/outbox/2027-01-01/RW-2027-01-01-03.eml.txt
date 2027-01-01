@@ -1,0 +1,79 @@
+To: asahu@datasafeguard.ai
+Subject: [ID-PRIVACY Reg Watch][MEDIUM] DE — BGH ruling on third-party cookie provider liability
+
+═══════════════════════════════════════════════════════════════
+🛡  ID-PRIVACY REGULATORY ALERT — MEDIUM
+═══════════════════════════════════════════════════════════════
+SECONDARY — pending primary confirmation. No primary text was read; facts come from search-result summaries. Recheck by 2027-01-04.
+Severity note: supreme-court ruling that leaves the publisher's prior-consent duty unchanged and extends possible liability to third-party cookie suppliers. Mainly vendor-governance, evidence and configuration work. Director may upgrade to HIGH on the "affects multiple customers" limb. Not previously tracked.
+
+📍 Jurisdiction:     Germany
+📜 Instrument:       Court: BGH judgment of 2026-12-17, I ZR 5/26 (third-party cookie provider liability, §25 TDDDG)
+🏛  Issuing body:     Bundesgerichtshof (Federal Court of Justice), I. Civil Senate
+📅 Published:        2026-12-17 (press release No. 256/2026); written reasons reported published 2026-12-22
+⏰ Effective:         Applies now (interprets existing law)
+⚖️  Enforcement:      immediate (individual claims for injunction and damages; case remitted to OLG Frankfurt)
+🔗 Primary source:   https://www.bundesgerichtshof.de/SharedDocs/Pressemitteilungen/DE/2026/2026256.html (search result; not read)
+🔗 Secondary refs:   https://www.heise.de/en/news/Court-Cookie-providers-can-be-liable-for-missing-consent-11566582.html, https://ppc.land/germanys-top-court-spells-out-when-cookie-vendors-pay-for-missing-consent/, https://ppc.land/opening-a-website-is-not-consent-to-cookies-germanys-top-court-holds/
+
+───────────────────────────────────────────────────────────────
+WHAT CHANGED (≤4 sentences, plain English)
+───────────────────────────────────────────────────────────────
+A company supplying cookies on other companies' websites can, under certain conditions, be liable when they are stored without prior consent. Liability turns on its own contribution and control and on what consent-securing steps were feasible and reasonable; reports list checks on customers and consent-management services among them. Merely opening a website is not consent, and the party relying on consent must prove it. The vendor has not yet been held liable; the appeal court must make further findings.
+
+───────────────────────────────────────────────────────────────
+WHO IS AFFECTED
+───────────────────────────────────────────────────────────────
+- Applicability test:  Websites with German visitors that load third-party cookie or tracking code, and the suppliers of that code.
+- DataSafeguard customers likely affected: tenants with German traffic; ad-tech and analytics vendor tenants (count unknown).
+- Customer notice required:  NO immediate notice; include in next EU/DE advisory.
+
+───────────────────────────────────────────────────────────────
+ID-PRIVACY® IMPACT
+───────────────────────────────────────────────────────────────
+Affected subsystems (current platform behaviour is ASSUMED; verify with engineering):
+  ☑ Consent Banner                 [No implied consent from visiting or continuing to browse]
+  ☐ Cookie Classification ML       [no change identified]
+  ☑ Consent Storage & Proof        [Per-visitor, per-vendor proof of consent that can be produced to a vendor or court]
+  ☑ Consent Signals (GPC/TCF/GPP)  [Pass consent state to vendors (TCF string where used)]
+  ☑ Geo / Jurisdiction Routing     [DE prior-consent rule]
+  ☑ Vendor / SDK Governance        [Block vendor code until consent; record which vendor set which cookie]
+  ☐ DSR Engine                     [no change identified]
+  ☑ Audit / Logging                [Evidence of blocking before consent]
+  ☐ Cross-border transfer          [no change identified]
+  ☐ Tenant Config / Admin UI       [no change identified]
+  ☑ Documentation / DPIA / RoPA    [Vendor contracts and responsibility allocation]
+
+───────────────────────────────────────────────────────────────
+RECOMMENDED ACTIONS
+───────────────────────────────────────────────────────────────
+ENGINEERING (Abhishek's track):
+  1. Verify all non-essential vendor tags are blocked before consent under `jurisdiction == DE` — est. 3 pts — by 2027-01-29
+  2. Provide a per-vendor consent-proof export — est. 5 pts — by 2027-03-31
+ML (Sumeet's track):
+  1. Ensure cookies are attributed to the supplying vendor — est. 2 pts — by 2027-02-26
+PRODUCT / LEGAL:
+  1. Counsel to read the written reasons and assess vendor contract clauses — by 2027-01-22
+
+DEPENDENCIES / BLOCKERS:
+  • Full reasons not read; remitted proceedings pending.
+
+───────────────────────────────────────────────────────────────
+TIMELINE
+───────────────────────────────────────────────────────────────
+T+0 (2027-01-01):  alert (15 days after judgment)
+T+21 (2027-01-22): counsel review
+T+28 (2027-01-29): blocking verified
+T+89 (2027-03-31): consent-proof export
+
+───────────────────────────────────────────────────────────────
+RISK IF NOT ACTIONED
+───────────────────────────────────────────────────────────────
+Damages and injunction claims from individuals (the lower court had awarded EUR 100). Vendors may start demanding consent evidence from publishers.
+
+───────────────────────────────────────────────────────────────
+CONFIDENCE
+───────────────────────────────────────────────────────────────
+MEDIUM — court, date, docket and core holding agree across many secondary sources; judgment not read. Reports differ on whether full reasons were available and how far vendor duties reach; the court reportedly left open whether audience measurement needs consent.
+
+═══════════════════════════════════════════════════════════════
